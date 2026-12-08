@@ -5,23 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ferretería El Cosmo</title>
     <link rel="stylesheet" href="style.css">
-    <!-- Iconos de FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
-    <!-- SECCIÓN DE PORTADA Y LOGO -->
+    <!-- SECCIÓN DE PORTADA (Arriba) -->
     <header class="header">
         <div class="portada">
-            <!-- Aquí pondrás tu imagen de portada. La portada_1 será la principal -->
             <img src="portada_1.jpg" alt="Portada Ferretería El Cosmo" class="img-portada">
-        </div>
-        <div class="logo-contenedor">
-            <img src="loguito.jpg" alt="Logo Cosmo" class="logo">
         </div>
     </header>
 
-    <!-- BARRA DE NAVEGACIÓN CON MENÚ HAMBURGUESA -->
+    <!-- LOGO FLOTANTE (Encima de la portada y el menú) -->
+    <div class="logo-contenedor">
+        <img src="loguito.jpg" alt="Logo Cosmo" class="logo">
+    </div>
+
+    <!-- BARRA DE NAVEGACIÓN -->
     <nav class="navbar">
         <div class="nav-header">
             <span class="nav-titulo">Ferretería El Cosmo</span>
@@ -71,6 +71,21 @@
             </div>
         </section>
     </main>
+
+    <!-- FOOTER (PIE DE PÁGINA) -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>Ferretería El Cosmo</h3>
+            <p>Tu Ferretería de confianza</p>
+            <p><i class="fas fa-map-marker-alt"></i> San Diego, Venezuela</p>
+            <p><i class="fas fa-file-invoice"></i> RIF: J-506806207</p>
+            <div class="footer-social">
+                <a href="https://wa.me/584244514110" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" id="btn-compartir-3"><i class="fas fa-share-alt"></i></a>
+            </div>
+            <p class="copyright">&copy; 2024 Ferretería El Cosmo. Todos los derechos reservados.</p>
+        </div>
+    </footer>
 
     <script src="script.js"></script>
 </body>

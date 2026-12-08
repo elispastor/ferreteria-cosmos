@@ -4,24 +4,91 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ferretería El Cosmo</title>
-    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f4f4f4; color: #333; display: flex; flex-direction: column; min-height: 100vh; }
+        
+        /* 1. ENCABEZADO (Arriba de todo) */
+        .navbar { background-color: #2c3e50; position: sticky; top: 0; z-index: 1000; }
+        .nav-header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; color: white; }
+        .nav-titulo { font-weight: bold; font-size: 1.2rem; }
+        .menu-hamburguesa { background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
+        .nav-menu { list-style: none; display: none; flex-direction: column; background-color: #34495e; position: absolute; width: 100%; top: 100%; left: 0; }
+        .nav-menu.active { display: flex; }
+        .nav-menu li a { display: block; padding: 15px 20px; color: white; text-decoration: none; border-bottom: 1px solid #46637f; font-size: 1.1rem; }
+        .nav-menu li a:hover { background-color: #46637f; }
+
+        /* 2. PORTADA Y LOGO (Debajo del encabezado) */
+        .contenedor-portada { 
+            position: relative; 
+            width: 100%; 
+            background: #1a2530; 
+            margin-bottom: 50px; /* Deja espacio para que el logo no tape el contenido de abajo */
+        }
+        
+        .img-portada { 
+            width: 100%; 
+            height: 220px; /* Altura fija para que todas las portadas se vean uniformes */
+            object-fit: cover; /* Llena el espacio sin deformarse */
+            display: block; 
+        }
+
+        .logo-contenedor {
+            position: absolute;
+            bottom: -40px; /* Se sumerge la mitad del logo en el borde inferior */
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            border-radius: 50%;
+            padding: 4px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+            width: 90px;
+            height: 90px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+        
+        .logo { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+
+        /* 3. CONTENIDO */
+        .contenido { padding: 20px; max-width: 800px; margin: 0 auto; flex: 1; width: 100%; }
+        
+        .info-contacto { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; margin-top: 20px; }
+        .info-contacto h2 { color: #2c3e50; margin-bottom: 15px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        .info-contacto p { margin-bottom: 10px; font-size: 1rem; line-height: 1.5; }
+        .info-contacto i { color: #e74c3c; width: 25px; text-align: center; }
+
+        .botones-accion { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+        .btn { display: block; text-align: center; padding: 15px; border-radius: 8px; text-decoration: none; color: white; font-weight: bold; font-size: 1.1rem; border: none; cursor: pointer; transition: 0.3s; }
+        .btn-llamar { background-color: #3498db; }
+        .btn-whatsapp { background-color: #25D366; }
+        .btn-compartir { background-color: #f39c12; }
+        .btn:hover { opacity: 0.8; }
+
+        /* 4. CARRUSEL */
+        .galeria h2 { text-align: center; color: #2c3e50; margin-bottom: 15px; }
+        .carrusel-contenedor { position: relative; width: 100%; overflow: hidden; border-radius: 8px; background: #000; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+        .carrusel { display: flex; transition: transform 0.5s ease-in-out; }
+        .carrusel img { width: 100%; flex-shrink: 0; height: 250px; object-fit: cover; }
+        .carrusel-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; border: none; padding: 15px; cursor: pointer; font-size: 1.5rem; z-index: 10; }
+        .prev { left: 0; } .next { right: 0; }
+
+        /* 5. FOOTER */
+        .footer { background-color: #1a2530; color: white; padding: 30px 20px; text-align: center; margin-top: 30px; }
+        .footer-content h3 { margin-bottom: 5px; font-size: 1.4rem; }
+        .footer-content p { margin-bottom: 10px; font-size: 0.9rem; color: #bdc3c7; }
+        .footer-social { margin: 15px 0; }
+        .footer-social a { color: white; font-size: 1.5rem; margin: 0 15px; text-decoration: none; transition: 0.3s; }
+        .footer-social a:hover { color: #25D366; }
+        .copyright { margin-top: 20px; font-size: 0.8rem; color: #7f8c8d; border-top: 1px solid #34495e; padding-top: 15px; }
+    </style>
 </head>
 <body>
 
-    <!-- SECCIÓN DE PORTADA (Arriba) -->
-    <header class="header">
-        <div class="portada">
-            <img src="portada_1.jpg" alt="Portada Ferretería El Cosmo" class="img-portada">
-        </div>
-    </header>
-
-    <!-- LOGO FLOTANTE (Encima de la portada y el menú) -->
-    <div class="logo-contenedor">
-        <img src="loguito.jpg" alt="Logo Cosmo" class="logo">
-    </div>
-
-    <!-- BARRA DE NAVEGACIÓN -->
+    <!-- 1. EL ENCABEZADO ARRIBA (La barra con el menú) -->
     <nav class="navbar">
         <div class="nav-header">
             <span class="nav-titulo">Ferretería El Cosmo</span>
@@ -38,7 +105,15 @@
         </ul>
     </nav>
 
-    <!-- INFORMACIÓN PRINCIPAL -->
+    <!-- 2. PORTADA Y LOGO DEBAJO DEL MENÚ -->
+    <div class="contenedor-portada">
+        <img src="portada_1.jpg" alt="Portada Ferretería El Cosmo" class="img-portada">
+        <div class="logo-contenedor">
+            <img src="loguito.jpg" alt="Logo Cosmo" class="logo">
+        </div>
+    </div>
+
+    <!-- 3. INFORMACIÓN Y BOTONES -->
     <main class="contenido">
         <section class="info-contacto">
             <h2>Contacto Directo</h2>
@@ -48,14 +123,12 @@
             <p><i class="fas fa-store"></i> <strong>Eslogan:</strong> Tu Ferretería</p>
         </section>
 
-        <!-- BOTONES DE ACCIÓN SUPERFICIALES -->
         <section class="botones-accion">
             <a href="tel:04244514110" class="btn btn-llamar"><i class="fas fa-phone-volume"></i> Llamar Ahora</a>
             <a href="https://wa.me/584244514110" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Enviar Mensaje</a>
             <button id="btn-compartir-2" class="btn btn-compartir"><i class="fas fa-share-alt"></i> Compartir</button>
         </section>
 
-        <!-- CARRUSEL DE FOTOS -->
         <section class="galeria">
             <h2>Nuestras Instalaciones</h2>
             <div class="carrusel-contenedor">
@@ -72,7 +145,7 @@
         </section>
     </main>
 
-    <!-- FOOTER (PIE DE PÁGINA) -->
+    <!-- 5. EL FOOTER -->
     <footer class="footer">
         <div class="footer-content">
             <h3>Ferretería El Cosmo</h3>
@@ -87,6 +160,29 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script>
+        const btnMenu = document.getElementById("btn-menu");
+        const navMenu = document.getElementById("nav-menu");
+        btnMenu.addEventListener("click", () => { navMenu.classList.toggle("active"); });
+
+        const compartirTarjeta = async () => {
+            const datos = { title: 'Ferretería El Cosmo', text: 'Visita nuestra tarjeta digital', url: window.location.href };
+            try {
+                if (navigator.share) { await navigator.share(datos); } 
+                else { alert("Copiado: " + window.location.href); navigator.clipboard.writeText(window.location.href); }
+            } catch (error) { console.log('Error', error); }
+        };
+        document.getElementById("btn-compartir").addEventListener("click", (e) => { e.preventDefault(); compartirTarjeta(); });
+        document.getElementById("btn-compartir-2").addEventListener("click", compartirTarjeta);
+        document.getElementById("btn-compartir-3").addEventListener("click", (e) => { e.preventDefault(); compartirTarjeta(); });
+
+        const carrusel = document.querySelector(".carrusel");
+        const totalImg = document.querySelectorAll(".carrusel img").length;
+        let index = 0;
+        const moverCarrusel = () => { carrusel.style.transform = `translateX(-${index * 100}%)`; };
+        document.getElementById("nextBtn").addEventListener("click", () => { index = (index + 1) % totalImg; moverCarrusel(); });
+        document.getElementById("prevBtn").addEventListener("click", () => { index = (index - 1 + totalImg) % totalImg; moverCarrusel(); });
+        setInterval(() => { index = (index + 1) % totalImg; moverCarrusel(); }, 5000);
+    </script>
 </body>
 </html>
